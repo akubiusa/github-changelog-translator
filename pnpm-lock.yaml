@@ -182,7 +182,7 @@ settings:
   excludeLinksFromLockfile: false
 
 patchedDependencies:
-  fast-xml-builder@1.3.2: 4e156303b7800b16976f2d40c31e2372c42efa67e5eabf7e09377d0918b53bea
+  fast-xml-builder@^1.3.0: 4e156303b7800b16976f2d40c31e2372c42efa67e5eabf7e09377d0918b53bea
 
 importers:
 
