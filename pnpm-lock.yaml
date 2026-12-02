@@ -182,15 +182,15 @@ settings:
   excludeLinksFromLockfile: false
 
 patchedDependencies:
-  fast-xml-builder@1.3.1: 4e156303b7800b16976f2d40c31e2372c42efa67e5eabf7e09377d0918b53bea
+  fast-xml-builder@^1.3.0: 4e156303b7800b16976f2d40c31e2372c42efa67e5eabf7e09377d0918b53bea
 
 importers:
 
   .:
     dependencies:
       fast-xml-builder:
-        specifier: 1.3.1
-        version: 1.3.1(patch_hash=4e156303b7800b16976f2d40c31e2372c42efa67e5eabf7e09377d0918b53bea)
+        specifier: 1.3.2
+        version: 1.3.2(patch_hash=4e156303b7800b16976f2d40c31e2372c42efa67e5eabf7e09377d0918b53bea)
       fast-xml-parser:
         specifier: 5.12.1
         version: 5.12.1
@@ -982,9 +982,6 @@ packages:
 
   fast-levenshtein@2.0.6:
     resolution: {integrity: sha512-DCXu6Ifhqcks7TZKY3Hxp3y6qphY5SJZmrWMDrKcERSOXWQdMhU9Ig/PYrzyw/ul9jOIyh0N4M0tbC5hodg8dw==}
-
-  fast-xml-builder@1.3.1:
-    resolution: {integrity: sha512-pIM/1n3ntFXKYrUZwW7QCK0gAW7XY+wzj1YMIV3tLDvPj/V+zTGJK5e3/4WJfwj0qWw2ElNXiTixda/R+3YSug==}
 
   fast-xml-builder@1.3.2:
     resolution: {integrity: sha512-OX91VSlShLPDgRZV7tk/YQ4l8tT75QziF5Ixg8g4PFbCVPjuTWwN+yQfAxLJ0dufJpprdOd6HlM74Jhd39TcBQ==}
@@ -2644,12 +2641,7 @@ snapshots:
 
   fast-levenshtein@2.0.6: {}
 
-  fast-xml-builder@1.3.1(patch_hash=4e156303b7800b16976f2d40c31e2372c42efa67e5eabf7e09377d0918b53bea):
-    dependencies:
-      path-expression-matcher: 1.6.2
-      xml-naming: 0.3.1
-
-  fast-xml-builder@1.3.2:
+  fast-xml-builder@1.3.2(patch_hash=4e156303b7800b16976f2d40c31e2372c42efa67e5eabf7e09377d0918b53bea):
     dependencies:
       path-expression-matcher: 1.6.2
       xml-naming: 0.3.1
@@ -2657,7 +2649,7 @@ snapshots:
   fast-xml-parser@5.12.1:
     dependencies:
       '@nodable/entities': 3.1.0
-      fast-xml-builder: 1.3.2
+      fast-xml-builder: 1.3.2(patch_hash=4e156303b7800b16976f2d40c31e2372c42efa67e5eabf7e09377d0918b53bea)
       is-unsafe: 2.0.3
       path-expression-matcher: 1.6.2
       strnum: 2.5.1
