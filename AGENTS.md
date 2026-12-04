@@ -50,6 +50,7 @@ pnpm fix       # Prettier + ESLint の自動修正
 - `BEFORE_LANGUAGE`（任意、既定: `en`）
 - `AFTER_LANGUAGE`（任意、既定: `ja`）
 - `OUTPUT_CHANGELOG_PATH`（任意、既定: `output/changelog.xml`）
+- `OUTPUT_FEED_URL`（任意、既定: `https://book000.github.io/github-changelog-translator/changelog.xml`）: 翻訳済みフィード自身の公開 URL。channel の `atom:link rel="self"` に出力する。
 
 ## Conventions
 
