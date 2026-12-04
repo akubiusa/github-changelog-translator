@@ -3,7 +3,11 @@ import { XMLParser } from 'fast-xml-parser'
 import fs from 'node:fs'
 import path from 'node:path'
 
-/** GitHub Changelog の RSS をパースした結果のうち、本ツールが参照・出力する構造 */
+/**
+ * GitHub Changelog の RSS をパースした結果のうち、本ツールが参照・出力する構造。
+ *
+ * channel の `atom:link` と `language` は、出力時に翻訳済みフィード自身の値で置き換える。
+ */
 interface Feed {
   rss: {
     '@_xmlns:content': string
@@ -19,6 +23,12 @@ interface Feed {
       description: string
       lastBuildDate: string
       generator: string
+      'atom:link': {
+        '@_href': string
+        '@_rel': string
+        '@_type': string
+      }
+      language: string
       item?: {
         title: string | null
         link: string
@@ -114,8 +124,10 @@ async function translateOrKeep(
 /**
  * RSS を取得して各 item のタイトルと本文を翻訳し、翻訳済みの RSS をファイルに出力する。
  *
- * 取得元・翻訳言語・出力先は環境変数 `GITHUB_CHANGELOG_URL`、`BEFORE_LANGUAGE`、
- * `AFTER_LANGUAGE`、`OUTPUT_CHANGELOG_PATH` で変更できる。
+ * 取得元・翻訳言語・出力先・公開 URL は環境変数 `GITHUB_CHANGELOG_URL`、
+ * `BEFORE_LANGUAGE`、`AFTER_LANGUAGE`、`OUTPUT_CHANGELOG_PATH`、
+ * `OUTPUT_FEED_URL` で変更できる。出力する channel の `atom:link rel="self"` には
+ * `OUTPUT_FEED_URL` を、`language` には翻訳先言語を設定する。
  *
  * @throws GAS_URL が設定されていない場合、RSS の取得・パース・出力に失敗した場合
  */
@@ -126,6 +138,9 @@ async function main() {
   const afterLanguage = process.env.AFTER_LANGUAGE ?? 'ja'
   const outputChangeLogPath =
     process.env.OUTPUT_CHANGELOG_PATH ?? 'output/changelog.xml'
+  const outputFeedURL =
+    process.env.OUTPUT_FEED_URL ??
+    'https://book000.github.io/github-changelog-translator/changelog.xml'
 
   const parser = new XMLParser({
     ignoreAttributes: false,
@@ -175,6 +190,12 @@ async function main() {
       `${failedCount} translation(s) failed; original text was kept for them`
     )
   }
+  oldFeed.rss.channel['atom:link'] = {
+    '@_href': outputFeedURL,
+    '@_rel': 'self',
+    '@_type': 'application/rss+xml',
+  }
+  oldFeed.rss.channel.language = afterLanguage
   const builder = new XMLBuilder({
     ignoreAttributes: false,
   })
