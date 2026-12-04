@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:sy="http://purl.org/rss/1.0/modules/syndication/">
+<channel>
+<title>GitHub Changelog</title>
+<atom:link href="https://blog.github.com/changelog/feed/" rel="self" type="application/rss+xml" />
+<link>https://blog.github.com/changelog/</link>
+<description>Updates, ideas, and inspiration from GitHub to help developers build and design software.</description>
+<lastBuildDate>Fri, 04 Dec 2026 09:57:29 +0000</lastBuildDate>
+<language>en-US</language>
+<sy:updatePeriod>hourly</sy:updatePeriod>
+<sy:updateFrequency>1</sy:updateFrequency>
+<item>
+<link>https://blog.github.com/changelog/2026-12-04-codeql-2-27-5-6-improves-precision-and-updates-bundled-jdk/</link>
+<pubDate>Fri, 04 Dec 2026 09:57:29 +0000</pubDate>
+<category domain="changelog-type"><![CDATA[Improvement]]></category>
+<category domain="changelog-label"><![CDATA[Application Security]]></category>
+<guid isPermaLink="false">https://github.blog/changelog/2026-12-04-codeql-2-27-5-6-improves-precision-and-updates-bundled-jdk</guid>
+<description><![CDATA[<p>CodeQL is the static analysis engine behind GitHub code scanning, which finds and remediates security issues in your code. We've recently released CodeQL 2.27.5 and 2.27.6. CodeQL 2.27.5 brings detec…</p>
+<p>The post <a href="https://blog.github.com/changelog/2026-12-04-codeql-2-27-5-6-improves-precision-and-updates-bundled-jdk/">CodeQL 2.27.5/6 improves precision and updates bundled JDK</a> appeared first on <a href="https://blog.github.com">The GitHub Blog</a>.</p>]]></description>
+<content:encoded><![CDATA[<p>CodeQL is the static analysis engine behind <a href="https://docs.github.com/code-security/code-scanning/introduction-to-code-scanning/about-code-scanning-with-codeql">GitHub code scanning</a>, which finds and remediates security issues in your code. We've recently released CodeQL 2.27.5 and 2.27.6. CodeQL 2.27.5 brings detection for unsafe deserialization in Rust and tracks input to Model Context Protocol (MCP) servers in JavaScript, TypeScript, and Python. CodeQL 2.27.6 updates the bundled JDK to Temurin <code>jdk-25.0.5.1+2</code> to mitigate Java4Shell (<code>CVE-2026-114938</code>). The Java extractor also disables HotSpot Base64 intrinsics when it uses the bundled JDK.</p>
+<h2 id="language-and-framework-support" tabindex="-1"><span id="h-language-and-framework-support"></span><a class="heading-link" href="https://blog.github.com/changelog/2026-12-04-codeql-2-27-5-6-improves-precision-and-updates-bundled-jdk/#language-and-framework-support">Language and framework support<span class="heading-link-symbol" aria-hidden="true"></span></a></h2>
+<ul>
+<li><strong>JavaScript/TypeScript and Python:</strong> If you enable the <code>ai</code> threat model, CodeQL now tracks model-generated arguments to tool, resource, and prompt handlers in the official MCP SDKs and <code>fastmcp</code>. The <code>remote</code> threat model tracks request headers and bearer tokens separately.</li>
+<li><strong>JavaScript/TypeScript:</strong> CodeQL now follows data from the input of Zod's <code>parse</code>, <code>safeParse</code>, and their asynchronous variants to the parsed result.</li>
+<li><strong>Java/Kotlin:</strong> CodeQL now tracks untrusted data through Reactor's <code>Mono&#x3C;T></code>.</li>
+<li><strong>C#:</strong> CodeQL now follows data through property patterns in <code>is</code> expressions and <code>switch</code> cases.</li>
+<li><strong>Go:</strong> CodeQL now tracks values through <code>maps</code> functions that don't use <code>iter</code>.</li>
+</ul>
+<h2 id="query-changes" tabindex="-1"><span id="h-query-changes"></span><a class="heading-link" href="https://blog.github.com/changelog/2026-12-04-codeql-2-27-5-6-improves-precision-and-updates-bundled-jdk/#query-changes">Query changes<span class="heading-link-symbol" aria-hidden="true"></span></a></h2>
+<ul>
+<li><strong>Rust:</strong> The new <code>rust/unsafe-deserialization</code> query detects code that deserializes user-controlled data. The <code>rust/access-after-lifetime-ended</code> query also detects more invalid accesses through pointers to struct fields.</li>
+<li><strong>JavaScript/TypeScript:</strong> Command injection queries now flag untrusted arguments passed to <code>spawn</code> or <code>execFile</code> when the call enables a shell.</li>
+<li><strong>Java/Kotlin:</strong> Weak cryptography queries now recognize algorithm names and modes regardless of capitalization. The server-side request forgery and URL redirection queries also recognize checks against a fixed collection of allowed hosts, even when code converts the hostname to upper or lower case.</li>
+<li><strong>Python:</strong> <code>py/tarslip</code> now flags untrusted archive members passed by keyword to <code>TarFile.extract</code>. It no longer flags <code>TarFile.extractall(path, members)</code> when the caller has sanitized <code>members</code>.</li>
+<li><strong>C/C++:</strong> <code>cpp/cleartext-transmission</code> and <code>cpp/cleartext-storage-file</code> now track sensitive data through character types, so they can detect more cases of cleartext transmission and storage.</li>
+</ul>
+<p>For full details, see the <a href="https://codeql.github.com/docs/codeql-overview/codeql-changelog/codeql-cli-2.27.5/">CodeQL 2.27.5 changelog</a> and the <a href="https://codeql.github.com/docs/codeql-overview/codeql-changelog/codeql-cli-2.27.6/">CodeQL 2.27.6 changelog</a>. GitHub automatically deploys every new CodeQL version to users of GitHub code scanning on github.com. A future GitHub Enterprise Server (GHES) <code>3.24</code> release will also include this functionality. If you use an older version of GHES, you can <a href="https://docs.github.com/enterprise-server@3.22/admin/managing-code-security/managing-github-advanced-security-for-your-enterprise/configuring-code-scanning-for-your-appliance#configuring-codeql-analysis-on-a-server-without-internet-access">manually upgrade your CodeQL version</a>.</p>
+<p>The post <a href="https://blog.github.com/changelog/2026-12-04-codeql-2-27-5-6-improves-precision-and-updates-bundled-jdk/">CodeQL 2.27.5/6 improves precision and updates bundled JDK</a> appeared first on <a href="https://blog.github.com">The GitHub Blog</a>.</p>]]></content:encoded>
+</item><item>
+<title>GitHub Copilot server-to-server authentication is now generally available</title>
+<link>https://blog.github.com/changelog/2026-12-03-github-copilot-server-to-server-authentication-is-now-generally-available/</link>
+<pubDate>Fri, 04 Dec 2026 01:29:34 +0000</pubDate>
+<category domain="changelog-type"><![CDATA[Improvement]]></category>
+<category domain="changelog-label"><![CDATA[Copilot]]></category>
+<guid isPermaLink="false">https://github.blog/changelog/2026-12-03-github-copilot-server-to-server-authentication-is-now-generally-available</guid>
+<description><![CDATA[<p>Server-to-server authentication for GitHub Copilot is now generally available. Introduced in public preview in October, this capability lets services and agents built with the Copilot SDK use short-l…</p>
+<p>The post <a href="https://blog.github.com/changelog/2026-12-03-github-copilot-server-to-server-authentication-is-now-generally-available/">GitHub Copilot server-to-server authentication is now generally available</a> appeared first on <a href="https://blog.github.com">The GitHub Blog</a>.</p>]]></description>
+</item><item>
+<title>Pull request Overview updates for comments and reviews</title>
+<link>https://blog.github.com/changelog/2026-12-03-pull-request-overview-page-improvements-nov-16-30-public-preview/</link>
+<pubDate>Fri, 04 Dec 2026 00:30:02 +0000</pubDate>
+<category domain="changelog-type"><![CDATA[Improvement]]></category>
+<category domain="changelog-label"><![CDATA[Collaboration Tools]]></category>
+<guid isPermaLink="false">https://github.blog/changelog/2026-12-03-pull-request-overview-page-improvements-nov-16-30-public-preview</guid>
+<description><![CDATA[<p>You can now update branches, manage the merge queue, and scan comments and reviews more easily on the pull request Overview page.</p>
+<p>The post <a href="https://blog.github.com/changelog/2026-12-03-pull-request-overview-page-improvements-nov-16-30-public-preview/">Pull request Overview updates for comments and reviews</a> appeared first on <a href="https://blog.github.com">The GitHub Blog</a>.</p>]]></description>
+<content:encoded><![CDATA[<p>You can now update branches, manage the merge queue, and scan comments and reviews more easily on the <a href="https://blog.github.com/changelog/2026-11-05-new-pull-request-overview-page-in-public-preview/">pull request Overview page</a>.</p>
+<p><img src="https://blog.github.com/media/changelog/pull-request-overview-page-improvements-nov-16-30-public-preview/pr-overview-1.png" alt="Overview with an Update branch icon and a hover preview of replies and mentions."></p>
+<h2 id="-update-your-branch-and-manage-the-merge-queue" tabindex="-1"><span id="h-update-your-branch-and-manage-the-merge-queue"></span><span id="%f0%9f%94%80-update-your-branch-and-manage-the-merge-queue"></span><a class="heading-link" href="https://blog.github.com/changelog/2026-12-03-pull-request-overview-page-improvements-nov-16-30-public-preview/#-update-your-branch-and-manage-the-merge-queue">🔀 Update your branch and manage the merge queue<span class="heading-link-symbol" aria-hidden="true"></span></a></h2>
+<ul>
+<li>Update an out-of-date branch from the pull request header.</li>
+<li>Click the <strong>Queued</strong> badge at the top left, then select <strong>Remove from queue</strong>.</li>
+</ul>
+<h2 id="-catch-up-on-comments-and-reviews" tabindex="-1"><span id="h-catch-up-on-comments-and-reviews"></span><span id="%f0%9f%92%ac-catch-up-on-comments-and-reviews"></span><a class="heading-link" href="https://blog.github.com/changelog/2026-12-03-pull-request-overview-page-improvements-nov-16-30-public-preview/#-catch-up-on-comments-and-reviews">💬 Catch up on comments and reviews<span class="heading-link-symbol" aria-hidden="true"></span></a></h2>
+<ul>
+<li>Preview comment replies and mentions by hovering over the comments section in the pull request readiness summary.</li>
+<li>Colored borders make approvals and change requests easier to spot.</li>
+</ul>
+<h2 id="-fixes-and-restored-behavior" tabindex="-1"><span id="h-fixes-and-restored-behavior"></span><span id="%f0%9f%94%a7-fixes-and-restored-behavior"></span><a class="heading-link" href="https://blog.github.com/changelog/2026-12-03-pull-request-overview-page-improvements-nov-16-30-public-preview/#-fixes-and-restored-behavior">🔧 Fixes and restored behavior<span class="heading-link-symbol" aria-hidden="true"></span></a></h2>
+<p><img src="https://blog.github.com/media/changelog/pull-request-overview-page-improvements-nov-16-30-public-preview/pr-overview-2.png" alt="Overview shows a Member badge in the description and requested reviewer team details on hover."></p>
+<h3 id="review-readiness-and-merge-confirmation" tabindex="-1"><span id="h-review-readiness-and-merge-confirmation"></span><a class="heading-link" href="https://blog.github.com/changelog/2026-12-03-pull-request-overview-page-improvements-nov-16-30-public-preview/#review-readiness-and-merge-confirmation">Review readiness and merge confirmation<span class="heading-link-symbol" aria-hidden="true"></span></a></h3>
+<ul>
+<li>The readiness summary shows review requests for your teams and tells you when merge permissions are the only blocker.</li>
+<li>After you switch merge methods, the confirmation dialog shows the selected method's default commit message.</li>
+</ul>
+<h3 id="reviewers-assignees-and-authors" tabindex="-1"><span id="h-reviewers-assignees-and-authors"></span><a class="heading-link" href="https://blog.github.com/changelog/2026-12-03-pull-request-overview-page-improvements-nov-16-30-public-preview/#reviewers-assignees-and-authors">Reviewers, assignees, and authors<span class="heading-link-symbol" aria-hidden="true"></span></a></h3>
+<ul>
+<li>Opening a link to a review reply takes you straight to the expanded thread.</li>
+<li>Post comments with <code>Ctrl + Enter</code> on Windows and Linux or <code>Cmd + Enter</code> on macOS.</li>
+<li>Submitted reviews show replies to existing comment threads alongside new inline comments from the same review.</li>
+<li>The <strong>Activity</strong> side panel shows when Copilot and other automated reviewers leave comments or approve changes.</li>
+</ul>
+<h3 id="see-whos-involved-and-manage-collaboration" tabindex="-1"><span id="h-see-who-s-involved-and-manage-collaboration"></span><a class="heading-link" href="https://blog.github.com/changelog/2026-12-03-pull-request-overview-page-improvements-nov-16-30-public-preview/#see-whos-involved-and-manage-collaboration">See who's involved and manage collaboration<span class="heading-link-symbol" aria-hidden="true"></span></a></h3>
+<ul>
+<li>Hover over a requested team in <strong>Reviewers</strong> to preview the team details.</li>
+<li>Author badges in the pull request description show the author's relationship to the repository, such as Member, Contributor, or First-time contributor.</li>
+<li>The <strong>Assignees</strong> picker suggests people to assign to the pull request.</li>
+<li>Maintainers can block or unblock the pull request author from the sidebar.</li>
+</ul>
+<h2 id="-try-the-new-overview-page-and-give-feedback" tabindex="-1"><span id="h-try-the-new-overview-page-and-give-feedback"></span><span id="%e2%9c%a8-try-the-new-overview-page-and-give-feedback"></span><a class="heading-link" href="https://blog.github.com/changelog/2026-12-03-pull-request-overview-page-improvements-nov-16-30-public-preview/#-try-the-new-overview-page-and-give-feedback">✨ Try the new Overview page and give feedback<span class="heading-link-symbol" aria-hidden="true"></span></a></h2>
+<p>The Overview page is available in public preview. To join, select the <strong>✨ Try the Overview page</strong> button in the header. You can use the same menu to return to the classic Overview page during the preview.</p>
+<p>Share feedback and report issues in <a href="https://github.com/orgs/community/discussions/212186">the Overview preview feedback discussion</a>.</p>
+<p>The post <a href="https://blog.github.com/changelog/2026-12-03-pull-request-overview-page-improvements-nov-16-30-public-preview/">Pull request Overview updates for comments and reviews</a> appeared first on <a href="https://blog.github.com">The GitHub Blog</a>.</p>]]></content:encoded>
+</item>
+</channel>
+</rss>
