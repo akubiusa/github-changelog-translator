@@ -21,6 +21,7 @@ const FEED_URL = 'https://feed.example.test/changelog/'
 const FEED_SELF_URL = 'https://pages.example.test/changelog.xml'
 const INVALID_RSS_MESSAGE = 'Invalid RSS feed: rss.channel is missing'
 
+/** GAS への翻訳リクエストの body。 */
 interface TranslationRequest {
   before: string
   after: string
@@ -28,6 +29,7 @@ interface TranslationRequest {
   mode: string
 }
 
+/** `test/fixtures` のファイルを文字列として読み込む。 */
 function fixture(name: string): string {
   return fs.readFileSync(
     fileURLToPath(new URL(`fixtures/${name}`, import.meta.url)),
@@ -35,6 +37,7 @@ function fixture(name: string): string {
   )
 }
 
+/** フィードの item を返す。item がない場合は例外を投げる。 */
 function itemsOf(feed: Feed): NonNullable<Feed['rss']['channel']['item']> {
   const items = feed.rss.channel.item
   if (!items) {
@@ -49,6 +52,7 @@ let temporaryDirectory: string
 let outputPath: string
 let translationRequests: TranslationRequest[]
 
+/** RSS の取得先が `body` を 200 で返すようにスタブする。 */
 function stubFeed(body: string): void {
   server.use(http.get(FEED_URL, () => HttpResponse.text(body)))
 }
@@ -71,6 +75,7 @@ function stubTranslation(
   )
 }
 
+/** 出力ファイルを読み込んでパースする。 */
 function readOutput(): Feed {
   return parseFeed(fs.readFileSync(outputPath, 'utf8'))
 }
@@ -96,11 +101,11 @@ beforeEach(() => {
 })
 
 afterEach(() => {
-  expect(unhandledUrls).toEqual([])
   server.resetHandlers()
   vi.restoreAllMocks()
   vi.unstubAllEnvs()
   fs.rmSync(temporaryDirectory, { recursive: true, force: true })
+  expect(unhandledUrls.splice(0)).toEqual([])
 })
 
 afterAll(() => {
@@ -160,6 +165,10 @@ describe('translate', () => {
 
   test.each([
     ['a non-200 status', () => new HttpResponse('failure', { status: 500 })],
+    [
+      'a 2xx status other than 200',
+      () => new HttpResponse(null, { status: 204 }),
+    ],
     ['a network error', () => HttpResponse.error()],
     ['an invalid JSON body', () => HttpResponse.text('not json')],
     ['an empty result', () => HttpResponse.json({ response: { result: '' } })],
@@ -318,7 +327,7 @@ describe('main', () => {
     expect(itemsOf(readOutput())).toHaveLength(2)
   })
 
-  describe('when the feed cannot be used', () => {
+  describe('when it cannot complete', () => {
     const PREVIOUS_OUTPUT = '<previous-output />'
 
     beforeEach(() => {

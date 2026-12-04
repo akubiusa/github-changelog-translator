@@ -2,6 +2,7 @@
   "extends": "./tsconfig.json",
   "compilerOptions": {
     "module": "esnext",
+    "lib": ["ESNext", "DOM"],
     "noEmit": true,
     "rootDir": ".",
     "incremental": false,
